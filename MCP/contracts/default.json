@@ -1,0 +1,274 @@
+{
+    "version": "1.0.0",
+    "stack": {
+        "framework": "vite-react-ts",
+        "typescript": {
+            "strict": true,
+            "noAny": true
+        },
+        "styling": "tailwind",
+        "tailwindVersion": "3.4.17",
+        "tailwindWarning": "CRITICAL: Do NOT install tailwindcss v4. Always use exact version 3.4.17. V4 has breaking PostCSS changes.",
+        "packageManager": "npm",
+        "scaffoldCommand": "npm create vite@latest . -- --template react-ts && npm install tailwindcss@3.4.17 postcss@8.4.49 autoprefixer@10.4.20 && npx tailwindcss init -p",
+        "requiredConfigs": {
+            "postcss.config.js": "export default {\n  plugins: {\n    tailwindcss: {},\n    autoprefixer: {},\n  },\n}",
+            "tailwind.config.js": "/** @type {import('tailwindcss').Config} */\nexport default {\n  content: [\n    \"./index.html\",\n    \"./src/**/*.{js,ts,jsx,tsx}\",\n  ],\n  theme: {\n    extend: {},\n  },\n  plugins: [],\n}"
+        },
+        "cssImports": "@tailwind base;\n@tailwind components;\n@tailwind utilities;"
+    },
+    "designTokens": {
+        "colors": {
+            "primary": "hsl(222, 47%, 31%)",
+            "secondary": "hsl(210, 40%, 96%)",
+            "accent": "hsl(262, 83%, 58%)",
+            "background": "hsl(0, 0%, 100%)",
+            "foreground": "hsl(222, 47%, 11%)",
+            "muted": "hsl(210, 40%, 96%)",
+            "destructive": "hsl(0, 84%, 60%)"
+        },
+        "spacing": {
+            "xs": "0.25rem",
+            "sm": "0.5rem",
+            "md": "1rem",
+            "lg": "1.5rem",
+            "xl": "2rem",
+            "2xl": "3rem",
+            "3xl": "4rem"
+        },
+        "typography": {
+            "fontFamily": {
+                "display": "Outfit, system-ui, sans-serif",
+                "body": "DM Sans, system-ui, sans-serif",
+                "mono": "JetBrains Mono, monospace"
+            },
+            "sizes": {
+                "xs": "0.75rem",
+                "sm": "0.875rem",
+                "base": "1rem",
+                "lg": "1.125rem",
+                "xl": "1.25rem",
+                "2xl": "1.5rem",
+                "3xl": "1.875rem",
+                "4xl": "2.25rem"
+            }
+        }
+    },
+    "sections": {
+        "required": [
+            "lp-root",
+            "lp-hero",
+            "lp-cta"
+        ],
+        "optional": [
+            "lp-features",
+            "lp-testimonials",
+            "lp-pricing",
+            "lp-faq",
+            "lp-footer"
+        ],
+        "idPrefix": "lp-",
+        "idPolicy": "Apply IDs ONLY to major section containers for test automation and model navigation. Do NOT add IDs to every button, link, or small element."
+    },
+    "qualityChecks": {
+        "tailwindPipeline": {
+            "requirePostCSSConfig": true,
+            "requireTailwindConfig": true,
+            "avoidV4Import": true,
+            "description": "If Tailwind classes are used, ensure postcss.config.* and tailwind.config.* are present. Never use @import 'tailwindcss' (v4 syntax)."
+        },
+        "footerCompleteness": {
+            "recommended": true,
+            "requiredElements": [
+                "wordmark",
+                "contact"
+            ],
+            "description": "Footer should include an oversized wordmark and at least one contact channel."
+        },
+        "contrast": {
+            "smallTextAvoidAccentTokens": [
+                "terracotta",
+                "sage",
+                "accent"
+            ],
+            "description": "Small labels should use high-contrast ink/foreground tokens, not accent hues."
+        },
+        "cardDepth": {
+            "minimumDepth": "border/shadow/backdrop",
+            "description": "Cards should have at least one depth treatment (border, shadow, or blur)."
+        },
+        "idPolicy": {
+            "allowedContainerTags": [
+                "section",
+                "main",
+                "header",
+                "footer",
+                "div",
+                "article",
+                "aside"
+            ],
+            "disallowedInlineTags": [
+                "button",
+                "a",
+                "span",
+                "p",
+                "img",
+                "li",
+                "input",
+                "label",
+                "small",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6"
+            ]
+        }
+    },
+    "accessibility": {
+        "headingsOrder": true,
+        "contrastMinimum": 4.5,
+        "ariaLabelsRequired": [
+            "button",
+            "a",
+            "input"
+        ]
+    },
+    "iconPolicy": {
+        "avoidGenericAI": true,
+        "preferNeutral": true,
+        "allowedLibraries": [
+            "lucide-react",
+            "heroicons"
+        ]
+    },
+    "imagePolicy": {
+        "localFilesOnly": true,
+        "altTextRequired": true,
+        "formats": [
+            "png",
+            "jpg",
+            "webp",
+            "svg"
+        ]
+    },
+    "stylingHints": {
+        "warning": "USE TAILWIND V3 SYNTAX ONLY. Do not use @import 'tailwindcss' (v4 syntax). Use @tailwind directives.",
+        "note": "Tailwind v3 uses @apply and utility classes. Ensure all interactive elements (buttons, links) have explicit styling - do not rely on browser defaults.",
+        "v3Syntax": {
+            "cssImport": "@tailwind base; @tailwind components; @tailwind utilities;",
+            "notV4Import": "DO NOT USE: @import 'tailwindcss' - this is v4 syntax and will break"
+        },
+        "ctaPattern": "inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary/90",
+        "linkPattern": "text-accent hover:underline",
+        "buttonSecondary": "inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-muted"
+    },
+    "docs": {
+        "required": [
+            "CONTRACT.md",
+            "IDS.md",
+            "CHANGELOG.md"
+        ],
+        "location": "/docs"
+    },
+    "sectionDividers": {
+        "strategy": "subtle-bands",
+        "description": "Use faixas sutis de luminosidade ou gradientes entre seções para criar marcos visuais. Cada seção deve ter respiro vertical consistente.",
+        "patterns": {
+            "gradientBand": "bg-gradient-to-b from-background via-muted/30 to-background",
+            "horizontalGlow": "before:content-[''] before:absolute before:top-0 before:left-1/4 before:right-1/4 before:h-px before:bg-gradient-to-r before:from-transparent before:via-accent/20 before:to-transparent",
+            "verticalSpacing": "py-24 relative"
+        },
+        "antiPatterns": [
+            "Seções escorrendo umas nas outras sem marco de início/fim",
+            "Fundo muito uniforme entre seções diferentes"
+        ]
+    },
+    "cardSystem": {
+        "policy": "single-surface-treatment",
+        "description": "Escolha UM tratamento para todos os cards do projeto. Misturar intensidade de borda/halo cria sensação de tamanhos diferentes.",
+        "treatments": {
+            "bordered": "border border-border/50 bg-card rounded-xl",
+            "elevated": "bg-card shadow-sm rounded-xl",
+            "glass": "bg-card/80 backdrop-blur-sm border border-white/10 rounded-xl"
+        },
+        "gridRules": {
+            "consistentHeight": true,
+            "descriptionLimit": "2-3 lines max, demais vai para modal/tela interna",
+            "tagPosition": "Sempre consistente: top-left ou top-right"
+        }
+    },
+    "numberedSteps": {
+        "avoidWizardStyle": true,
+        "description": "Números grandes 1/2/3 parecem wizard genérico - quebram sofisticação premium",
+        "premiumAlternatives": {
+            "labelStyle": "Passo 1 — Título (mais editorial, menos wizard)",
+            "watermark": "01 bem grande e transparente como marca d'água no fundo do card",
+            "minimalIcon": "Ícone simples sugerindo sequência (ponto, linha, seta suave)"
+        }
+    },
+    "showcaseLayout": {
+        "twoColumnRule": "Coluna âncora (esquerda) deve ter elemento visual forte - imagem, mini-grid de benefícios com CTA",
+        "gridConsistency": {
+            "equalWidth": true,
+            "equalHeight": true,
+            "tagPosition": "Consistente (sempre topo, mesmo canto)"
+        },
+        "floatingElements": "Pílulas ou badges flutuantes sem função devem ser removidos ou integrados a uma composição"
+    },
+    "testimonialLayout": {
+        "ratingIntegration": "Selo de rating deve estar na mesma linha/coluna do título - integrado, não 'colado depois'",
+        "badgeStyle": "Altura e estilo único para todos os badges - mesma densidade, mesma borda/contraste"
+    },
+    "scrollMotion": {
+        "strategy": "reveal-on-scroll",
+        "description": "Elementos surgem à medida que entram na viewport. Não aplicar a tudo - priorizar hero e elementos-chave.",
+        "patterns": {
+            "fadeTranslate": "fade-in + translateY(20px→0) ao entrar na viewport",
+            "stagger": "itens aparecem em sequência: badge → título → texto → CTA",
+            "parallax": "fundo com deslocamento mais lento (ratio 0.3-0.5) - usar com moderação"
+        },
+        "specs": {
+            "threshold": "30% da viewport (IntersectionObserver)",
+            "duration": "400-600ms",
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "staggerDelay": "100-150ms entre itens"
+        },
+        "vocabulary": [
+            "reveal on scroll",
+            "scroll-triggered",
+            "staggered reveal",
+            "parallax sutil",
+            "microinterações"
+        ]
+    },
+    "typewriterEffect": {
+        "useCase": "Títulos principais de hero (máximo 1 por página)",
+        "description": "Texto aparece palavra por vez como se digitado - efeito editorial premium",
+        "specs": {
+            "unit": "word-by-word (preferido)",
+            "wordSpeed": "120-200ms por palavra",
+            "pauseAfterLine": "150-300ms",
+            "cursor": "| piscando a 500ms, some ao final",
+            "trigger": "scroll-triggered (30% viewport) ou on-mount"
+        },
+        "antiPatterns": [
+            "Múltiplos typewriters simultâneos",
+            "Textos longos (>10 palavras)",
+            "Usar em subtítulos ou body text"
+        ]
+    },
+    "wordmark": {
+        "position": "footer ou seção final antes do footer",
+        "description": "Nome do produto em tipografia bold geométrica oversized - statement visual de fechamento",
+        "specs": {
+            "fontSize": "8xl-9xl (6rem+)",
+            "fontWeight": "800-900 (extrabold/black)",
+            "fontFamily": "display (Outfit, Clash Display, ou similar geométrica)",
+            "color": "muted 10-20% opacity ou gradient sutil",
+            "letterSpacing": "-0.02em a -0.04em (tracking-tighter)"
+        },
+        "layout": "full-width, centered, padding-y generoso (py-24+)"
+    }
+}

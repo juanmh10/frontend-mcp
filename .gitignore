@@ -1,0 +1,67 @@
+# ===========================================
+# Git Ignore - Frontend MCP Server
+# ===========================================
+
+# ----- AI Agent Instructions -----
+AGENTS.md
+Antigravity.md
+GCP_SETUP.md
+
+# ----- Archive/Deprecated -----
+.archive/
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ----- Virtual Environment -----
+venv/
+.venv/
+env/
+ENV/
+
+# ----- Testing -----
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+tests/
+
+# ----- IDE -----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ----- Schemas (auto-generated) -----
+MCP/schemas/
+
+# ----- Docs (generated per project) -----
+
+
+# ----- Config files (local) -----
+MCP/mcp-config.json
+MCP/mcp-config.toml
+
+# ----- Shell scripts (dev tools) -----
+MCP/*.sh
+
+# ----- Misc -----
+*.Zone.Identifier
+*.log
+*.tmp
+=4.20.0
+CHANGELOG.md
+
+# GCP Setup
+gcp_setup/
+gcp-setup/
