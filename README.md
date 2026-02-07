@@ -91,6 +91,16 @@ The MCP config files are gitignored. Create your own based on these templates an
 
 ### For Codex CLI (`mcp-config.toml`)
 
+After updating to `codexcli` v0.98.0, the `config.toml` MCP syntax changed. Use this format:
+
+```toml
+[mcp_servers.frontend-mcp]
+url = "<YOUR-CLOUD-RUN-URL>"
+http_headers = { "Authorization" = "Bearer <YOUR-MCP-BEARER-TOKEN>" }
+```
+
+Legacy format (pre-v0.98.0):
+
 ```toml
 [mcp.frontend-mcp]
 type = "remote"
